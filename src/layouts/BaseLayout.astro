@@ -1,0 +1,67 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "0xkindr3d",
+  description = "Malware Analysis · Reverse Engineering · Threat Research"
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+
+    <meta name="description" content={description} />
+
+    <title>{title}</title>
+  </head>
+
+  <body>
+
+    <div class="scanlines"></div>
+
+    <header class="site-header">
+
+      <a class="brand" href="/">
+        <span class="brand-prompt">&gt;_</span><span class="brand-main">0x</span><span class="brand-accent">4B</span>
+      </a>
+
+      <nav class="nav">
+        <a href="/research">~/research</a>
+        <a href="/tools">~/tools</a>
+        <a href="/about">~/about</a>
+        <a
+          href="https://github.com/0xkindr3d"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          github↗
+        </a>
+      </nav>
+
+    </header>
+
+    <main class="page-container">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <span class="prompt">0xkindr3d@research:~$</span>
+        EOF
+      </div>
+
+      <div class="footer-hex">
+        4B 49 4E 44 52 33 44
+      </div>
+    </footer>
+
+  </body>
+</html>

@@ -1,0 +1,219 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout>
+
+  <section class="terminal">
+
+    <div class="terminal-header">
+
+      <div class="window-buttons">
+        <span class="window-button"></span>
+        <span class="window-button"></span>
+        <span class="window-button"></span>
+      </div>
+
+      <div class="terminal-title">
+        0xkindr3d@research — cmder
+      </div>
+
+      <div></div>
+
+    </div>
+
+
+    <div class="terminal-body">
+
+      <div class="command-line">
+        <span class="prompt">
+          0xkindr3d@research:~$
+        </span>
+
+        <span class="command">
+          whoami
+        </span>
+      </div>
+
+
+      <h1 class="hero-title">
+        <span class="prefix">0x</span>kindr<span class="accent">3</span>d
+      </h1>
+
+
+      <p class="hero-description">
+        Malware Analysis · Reverse Engineering · Threat Research
+        <br />
+        Documenting malware behaviour, internals, detection opportunities
+        and the tooling developed during research.
+      </p>
+
+
+      <div class="hero-actions">
+
+        <a
+          class="button button-primary"
+          href="/research"
+        >
+          ./research
+        </a>
+
+        <a
+          class="button"
+          href="/tools"
+        >
+          ./tools
+        </a>
+
+        <a
+          class="button"
+          href="https://github.com/0xkindr3d"
+          target="_blank"
+        >
+          github ↗
+        </a>
+
+      </div>
+
+
+      <div class="system-status">
+
+        <span>
+          STATUS:
+          <span class="status-online">
+            ONLINE
+          </span>
+        </span>
+
+        <span>
+          NODE: research
+        </span>
+
+        <span>
+          ARCH: x64
+        </span>
+
+        <span>
+          DOMAIN: 0xkindr3d.com
+        </span>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <section class="section">
+
+    <div class="section-heading">
+      <span class="prompt">$</span>
+      <h2>ls ~/research --latest</h2>
+    </div>
+
+
+    <div class="empty-research">
+
+      <span class="prompt">
+        [INFO]
+      </span>
+
+      No public research entries yet.
+
+      <br />
+
+      Research archive initialization in progress...
+
+    </div>
+
+  </section>
+
+
+
+  <section class="section">
+
+    <div class="section-heading">
+      <span class="prompt">$</span>
+      <h2>cat focus.txt</h2>
+    </div>
+
+
+    <div class="grid">
+
+      <article class="card">
+
+        <div class="card-code">
+          0x01
+        </div>
+
+        <h3>
+          Malware Analysis
+        </h3>
+
+        <p>
+          Detailed static and dynamic analysis of malware samples,
+          execution chains and behavioural characteristics.
+        </p>
+
+      </article>
+
+
+      <article class="card">
+
+        <div class="card-code">
+          0x02
+        </div>
+
+        <h3>
+          Reverse Engineering
+        </h3>
+
+        <p>
+          Disassembly, debugging, unpacking, deobfuscation and analysis
+          of interesting malware internals.
+        </p>
+
+      </article>
+
+
+      <article class="card">
+
+        <div class="card-code">
+          0x03
+        </div>
+
+        <h3>
+          Threat Hunting
+        </h3>
+
+        <p>
+          Translating observed malware behaviours and attacker TTPs
+          into actionable hunting logic.
+        </p>
+
+      </article>
+
+
+      <article class="card">
+
+        <div class="card-code">
+          0x04
+        </div>
+
+        <h3>
+          Detection Engineering
+        </h3>
+
+        <p>
+          YARA, Sigma, Suricata and detection content derived from
+          technical research.
+        </p>
+
+      </article>
+
+    </div>
+
+  </section>
+
+</BaseLayout>
