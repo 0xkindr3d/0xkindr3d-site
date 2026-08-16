@@ -1,14 +1,45 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import BrandMark from "../components/BrandMark.astro";
+
+import { getCollection } from "astro:content";
+
+
+const toolEntries = (
+  await getCollection(
+    "tools",
+    ({ data }) => !data.draft
+  )
+).sort(
+  (a, b) =>
+    b.data.released.getTime() -
+    a.data.released.getTime()
+);
+
+
+function formatDate(date: Date): string {
+  return date.toLocaleDateString(
+    "en-GB",
+    {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    }
+  );
+}
 ---
 
 <BaseLayout
   title="0xCC Tools | 0xkindr3d"
-  description="Reverse engineering and malware analysis tooling by 0xkindr3d."
+  description="Malware analysis and reverse engineering tooling by 0xkindr3d."
 >
 
+  <!-- ======================================================
+       COMMAND
+  ======================================================= -->
+
   <div class="command-line">
+
     <span class="prompt">
       0xkindr3d@research:~$
     </span>
@@ -18,8 +49,13 @@ import BrandMark from "../components/BrandMark.astro";
     </span>
 
     <span class="terminal-cursor"></span>
+
   </div>
 
+
+  <!-- ======================================================
+       BRAND
+  ======================================================= -->
 
   <BrandMark
     code="CC"
@@ -29,36 +65,152 @@ import BrandMark from "../components/BrandMark.astro";
   />
 
 
+  <!-- ======================================================
+       TOOL ARCHIVE
+  ======================================================= -->
+
   <section class="section">
 
     <div class="section-heading">
-      <span class="section-prompt">$</span>
-      <h2>find ~/tools -type f</h2>
-    </div>
 
+      <span class="section-prompt">
+        $
+      </span>
 
-    <div class="research-empty">
-
-      <div class="research-empty-header">
-        <span class="info-tag">
-          INT3
-        </span>
-
-        <span>
-          0xCC tool-index
-        </span>
-      </div>
-
-      <p>
-        No public tools yet.
-      </p>
-
-      <p class="research-empty-sub">
-        Config extractors, decoders, IDAPython scripts,
-        Ghidra tooling and analysis helpers will appear here.
-      </p>
+      <h2>
+        find ~/tools -type f
+      </h2>
 
     </div>
+
+
+    {
+      toolEntries.length === 0 ? (
+
+        <div class="research-empty">
+
+          <div class="research-empty-header">
+
+            <span class="info-tag">
+              INT3
+            </span>
+
+            <span>
+              0xCC tool-index
+            </span>
+
+          </div>
+
+          <p>
+            No public tools yet.
+          </p>
+
+        </div>
+
+      ) : (
+
+        <div class="tool-list">
+
+          {
+            toolEntries.map((tool) => (
+
+              <article class="tool-card">
+
+                <a
+                  class="tool-card-link"
+                  href={`/tools/${tool.id}`}
+                >
+
+                  <div class="tool-card-top">
+
+                    <span class="tool-category">
+                      {tool.data.category}
+                    </span>
+
+                    <span class="tool-date">
+                      {formatDate(tool.data.released)}
+                    </span>
+
+                  </div>
+
+
+                  <h2 class="tool-card-title">
+                    {tool.data.name}
+                  </h2>
+
+
+                  <p class="tool-card-description">
+                    {tool.data.description}
+                  </p>
+
+
+                  <div class="tool-card-meta">
+
+                    <span>
+                      {tool.data.language}
+                    </span>
+
+                    {
+                      tool.data.version && (
+                        <>
+                          <span class="meta-separator">
+                            /
+                          </span>
+
+                          <span>
+                            v{tool.data.version}
+                          </span>
+                        </>
+                      )
+                    }
+
+                    <span class="meta-separator">
+                      /
+                    </span>
+
+                    <span class={`tool-status status-${tool.data.status.toLowerCase()}`}>
+                      {tool.data.status}
+                    </span>
+
+                  </div>
+
+
+                  <div class="tool-card-footer">
+
+                    <div class="research-card-tags">
+
+                      {
+                        tool.data.tags
+                          .slice(0, 5)
+                          .map((tag) => (
+
+                            <span class="research-card-tag">
+                              {tag}
+                            </span>
+
+                          ))
+                      }
+
+                    </div>
+
+
+                    <span class="research-card-open">
+                      ./inspect →
+                    </span>
+
+                  </div>
+
+                </a>
+
+              </article>
+
+            ))
+          }
+
+        </div>
+
+      )
+    }
 
   </section>
 

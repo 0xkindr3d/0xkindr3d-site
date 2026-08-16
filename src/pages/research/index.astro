@@ -1,6 +1,32 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import BrandMark from "../../components/BrandMark.astro";
+
+import { getCollection } from "astro:content";
+
+
+const researchEntries = (
+  await getCollection(
+    "research",
+    ({ data }) => !data.draft
+  )
+).sort(
+  (a, b) =>
+    b.data.published.getTime() -
+    a.data.published.getTime()
+);
+
+
+function formatDate(date: Date): string {
+  return date.toLocaleDateString(
+    "en-GB",
+    {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    }
+  );
+}
 ---
 
 <BaseLayout
@@ -8,7 +34,12 @@ import BrandMark from "../../components/BrandMark.astro";
   description="Malware analysis, reverse engineering and threat research by 0xkindr3d."
 >
 
+  <!-- ======================================================
+       COMMAND
+  ======================================================= -->
+
   <div class="command-line">
+
     <span class="prompt">
       0xkindr3d@research:~$
     </span>
@@ -18,8 +49,13 @@ import BrandMark from "../../components/BrandMark.astro";
     </span>
 
     <span class="terminal-cursor"></span>
+
   </div>
 
+
+  <!-- ======================================================
+       BRAND
+  ======================================================= -->
 
   <BrandMark
     code="4D5A"
@@ -29,35 +65,186 @@ import BrandMark from "../../components/BrandMark.astro";
   />
 
 
+  <!-- ======================================================
+       ARCHIVE
+  ======================================================= -->
+
   <section class="section">
 
     <div class="section-heading">
-      <span class="section-prompt">$</span>
-      <h2>find ~/research -type f</h2>
-    </div>
 
+      <span class="section-prompt">
+        $
+      </span>
 
-    <div class="research-empty">
-
-      <div class="research-empty-header">
-        <span class="info-tag">
-          INFO
-        </span>
-
-        <span>
-          0x4D5A research-index
-        </span>
-      </div>
-
-      <p>
-        No public research entries yet.
-      </p>
-
-      <p class="research-empty-sub">
-        Research #001 will appear here.
-      </p>
+      <h2>
+        find ~/research -type f
+      </h2>
 
     </div>
+
+
+    {
+      researchEntries.length === 0 ? (
+
+        <div class="research-empty">
+
+          <div class="research-empty-header">
+
+            <span class="info-tag">
+              INFO
+            </span>
+
+            <span>
+              0x4D5A research-index
+            </span>
+
+          </div>
+
+          <p>
+            No public research entries yet.
+          </p>
+
+        </div>
+
+      ) : (
+
+        <div class="research-list">
+
+          {
+            researchEntries.map((entry) => (
+
+              <article class="research-card">
+
+                <a
+                  class="research-card-link"
+                  href={`/research/${entry.id}`}
+                >
+
+                  <!-- =====================================
+                       TOP LINE
+                  ====================================== -->
+
+                  <div class="research-card-top">
+
+                    <span class="research-card-number">
+                      RESEARCH #{entry.data.number}
+                    </span>
+
+                    <span class="research-card-date">
+                      {formatDate(entry.data.published)}
+                    </span>
+
+                  </div>
+
+
+                  <!-- =====================================
+                       TITLE
+                  ====================================== -->
+
+                  <h2 class="research-card-title">
+                    {entry.data.title}
+                  </h2>
+
+
+                  <!-- =====================================
+                       DESCRIPTION
+                  ====================================== -->
+
+                  <p class="research-card-description">
+                    {entry.data.description}
+                  </p>
+
+
+                  <!-- =====================================
+                       METADATA
+                  ====================================== -->
+
+                  <div class="research-card-meta">
+
+                    <span>
+                      {entry.data.type}
+                    </span>
+
+                    {
+                      entry.data.family && (
+                        <>
+                          <span class="meta-separator">
+                            /
+                          </span>
+
+                          <span>
+                            {entry.data.family}
+                          </span>
+                        </>
+                      )
+                    }
+
+                    {
+                      entry.data.architecture && (
+                        <>
+                          <span class="meta-separator">
+                            /
+                          </span>
+
+                          <span>
+                            {entry.data.architecture}
+                          </span>
+                        </>
+                      )
+                    }
+
+                    <span class="meta-separator">
+                      /
+                    </span>
+
+                    <span>
+                      {entry.data.platform}
+                    </span>
+
+                  </div>
+
+
+                  <!-- =====================================
+                       TAGS + OPEN
+                  ====================================== -->
+
+                  <div class="research-card-footer">
+
+                    <div class="research-card-tags">
+
+                      {
+                        entry.data.tags
+                          .slice(0, 5)
+                          .map((tag) => (
+
+                            <span class="research-card-tag">
+                              {tag}
+                            </span>
+
+                          ))
+                      }
+
+                    </div>
+
+
+                    <span class="research-card-open">
+                      ./open →
+                    </span>
+
+                  </div>
+
+                </a>
+
+              </article>
+
+            ))
+          }
+
+        </div>
+
+      )
+    }
 
   </section>
 

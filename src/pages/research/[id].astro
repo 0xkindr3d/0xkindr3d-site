@@ -1,0 +1,211 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import BrandMark from "../../components/BrandMark.astro";
+
+import {
+  getCollection,
+  render,
+  type CollectionEntry
+} from "astro:content";
+
+
+export async function getStaticPaths() {
+  const entries = await getCollection(
+    "research",
+    ({ data }) => !data.draft
+  );
+
+  return entries.map((entry) => ({
+    params: {
+      id: entry.id,
+    },
+
+    props: {
+      entry,
+    },
+  }));
+}
+
+
+interface Props {
+  entry: CollectionEntry<"research">;
+}
+
+
+const { entry } = Astro.props;
+
+const { Content, headings } =
+  await render(entry);
+
+
+const formattedDate =
+  entry.data.published.toLocaleDateString(
+    "en-GB",
+    {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    }
+  );
+---
+
+<BaseLayout
+  title={`${entry.data.title} | 0x4D5A Research`}
+  description={entry.data.description}
+>
+
+  <div class="research-report">
+
+
+    <!-- ===============================
+         BRAND
+    ================================ -->
+
+    <BrandMark
+      code="4D5A"
+      eyebrow={`0xkindr3d / Research #${entry.data.number}`}
+      title="Malware Research Archive"
+      description="Long-form malware analysis and reverse engineering research."
+    />
+
+
+    <!-- ===============================
+         ARTICLE HEADER
+    ================================ -->
+
+    <header class="report-header">
+
+      <div class="report-number">
+        RESEARCH #{entry.data.number}
+      </div>
+
+      <h1 class="report-title">
+        {entry.data.title}
+      </h1>
+
+      <p class="report-description">
+        {entry.data.description}
+      </p>
+
+
+      <div class="report-meta">
+
+        <div>
+          <span class="meta-label">
+            Published
+          </span>
+
+          <span>
+            {formattedDate}
+          </span>
+        </div>
+
+
+        <div>
+          <span class="meta-label">
+            Type
+          </span>
+
+          <span>
+            {entry.data.type}
+          </span>
+        </div>
+
+
+        {
+          entry.data.family && (
+            <div>
+              <span class="meta-label">
+                Family
+              </span>
+
+              <span>
+                {entry.data.family}
+              </span>
+            </div>
+          )
+        }
+
+
+        {
+          entry.data.architecture && (
+            <div>
+              <span class="meta-label">
+                Architecture
+              </span>
+
+              <span>
+                {entry.data.architecture}
+              </span>
+            </div>
+          )
+        }
+
+
+        <div>
+          <span class="meta-label">
+            Platform
+          </span>
+
+          <span>
+            {entry.data.platform}
+          </span>
+        </div>
+
+      </div>
+
+
+      <div class="report-tags">
+
+        {
+          entry.data.tags.map((tag) => (
+            <span class="report-tag">
+              {tag}
+            </span>
+          ))
+        }
+
+      </div>
+
+    </header>
+
+
+
+    <!-- ===============================
+         CONTENT + TOC
+    ================================ -->
+
+    <div class="report-layout">
+
+
+      <aside class="report-toc">
+
+        <div class="toc-title">
+          CONTENTS
+        </div>
+
+        <nav>
+          {
+            headings
+              .filter((heading) => heading.depth === 1)
+              .map((heading) => (
+                <a href={`#${heading.slug}`}>
+                  {heading.text}
+                </a>
+              ))
+          }
+        </nav>
+
+      </aside>
+
+
+      <article class="research-content">
+        <Content />
+      </article>
+
+    </div>
+
+
+  </div>
+
+</BaseLayout>

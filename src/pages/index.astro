@@ -1,6 +1,34 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import TerminalWindow from "../components/TerminalWindow.astro";
+
+import { getCollection } from "astro:content";
+
+
+const latestResearch = (
+  await getCollection(
+    "research",
+    ({ data }) => !data.draft
+  )
+)
+  .sort(
+    (a, b) =>
+      b.data.published.getTime() -
+      a.data.published.getTime()
+  )
+  .slice(0, 3);
+
+
+function formatDate(date: Date): string {
+  return date.toLocaleDateString(
+    "en-GB",
+    {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    }
+  );
+}
 ---
 
 <BaseLayout
@@ -9,40 +37,183 @@ import TerminalWindow from "../components/TerminalWindow.astro";
 >
 
   <!-- ======================================================
-       INTERACTIVE TERMINAL / HERO
+       INTERACTIVE TERMINAL
   ======================================================= -->
 
   <TerminalWindow activeTab="home" />
 
 
   <!-- ======================================================
-       RESEARCH
+       LATEST RESEARCH
   ======================================================= -->
 
   <section class="section">
 
     <div class="section-heading">
-      <span class="section-prompt">$</span>
-      <h2>ls ~/research --latest</h2>
-    </div>
 
+      <span class="section-prompt">
+        $
+      </span>
 
-    <div class="research-empty">
-
-      <div class="research-empty-header">
-        <span class="info-tag">INFO</span>
-        <span>0x4D5A research-index</span>
-      </div>
-
-      <p>
-        No public research entries yet.
-      </p>
-
-      <p class="research-empty-sub">
-        Research archive initialization in progress...
-      </p>
+      <h2>
+        ls ~/research --latest
+      </h2>
 
     </div>
+
+
+    {
+      latestResearch.length === 0 ? (
+
+        <div class="research-empty">
+
+          <div class="research-empty-header">
+
+            <span class="info-tag">
+              INFO
+            </span>
+
+            <span>
+              0x4D5A research-index
+            </span>
+
+          </div>
+
+          <p>
+            No public research entries yet.
+          </p>
+
+          <p class="research-empty-sub">
+            Research archive initialization in progress...
+          </p>
+
+        </div>
+
+      ) : (
+
+        <div class="research-list home-research-list">
+
+          {
+            latestResearch.map((entry) => (
+
+              <article class="research-card">
+
+                <a
+                  class="research-card-link"
+                  href={`/research/${entry.id}`}
+                >
+
+                  <div class="research-card-top">
+
+                    <span class="research-card-number">
+                      RESEARCH #{entry.data.number}
+                    </span>
+
+                    <span class="research-card-date">
+                      {formatDate(entry.data.published)}
+                    </span>
+
+                  </div>
+
+
+                  <h3 class="research-card-title">
+                    {entry.data.title}
+                  </h3>
+
+
+                  <p class="research-card-description">
+                    {entry.data.description}
+                  </p>
+
+
+                  <div class="research-card-meta">
+
+                    <span>
+                      {entry.data.type}
+                    </span>
+
+                    {
+                      entry.data.family && (
+                        <>
+                          <span class="meta-separator">
+                            /
+                          </span>
+
+                          <span>
+                            {entry.data.family}
+                          </span>
+                        </>
+                      )
+                    }
+
+                    {
+                      entry.data.architecture && (
+                        <>
+                          <span class="meta-separator">
+                            /
+                          </span>
+
+                          <span>
+                            {entry.data.architecture}
+                          </span>
+                        </>
+                      )
+                    }
+
+                  </div>
+
+
+                  <div class="research-card-footer">
+
+                    <div class="research-card-tags">
+
+                      {
+                        entry.data.tags
+                          .slice(0, 4)
+                          .map((tag) => (
+
+                            <span class="research-card-tag">
+                              {tag}
+                            </span>
+
+                          ))
+                      }
+
+                    </div>
+
+
+                    <span class="research-card-open">
+                      ./open →
+                    </span>
+
+                  </div>
+
+                </a>
+
+              </article>
+
+            ))
+          }
+
+        </div>
+
+      )
+    }
+
+
+    {
+      latestResearch.length > 0 && (
+
+        <div class="latest-research-footer">
+
+          <a href="/research">
+            ./view-all-research →
+          </a>
+
+        </div>
+
+      )
+    }
 
   </section>
 
@@ -54,8 +225,15 @@ import TerminalWindow from "../components/TerminalWindow.astro";
   <section class="section">
 
     <div class="section-heading">
-      <span class="section-prompt">$</span>
-      <h2>cat ~/focus.txt</h2>
+
+      <span class="section-prompt">
+        $
+      </span>
+
+      <h2>
+        cat ~/focus.txt
+      </h2>
+
     </div>
 
 
@@ -126,8 +304,8 @@ import TerminalWindow from "../components/TerminalWindow.astro";
         </h3>
 
         <p>
-          YARA, Sigma, Suricata and other detection content derived
-          directly from technical malware research.
+          YARA, Sigma, Suricata and defensive detection content
+          derived directly from technical malware research.
         </p>
 
       </article>

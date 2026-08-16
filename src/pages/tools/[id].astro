@@ -1,0 +1,259 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import BrandMark from "../../components/BrandMark.astro";
+
+import {
+  getCollection,
+  getEntries,
+  render,
+  type CollectionEntry,
+} from "astro:content";
+
+
+export async function getStaticPaths() {
+  const tools = await getCollection(
+    "tools",
+    ({ data }) => !data.draft
+  );
+
+  return tools.map((tool) => ({
+    params: {
+      id: tool.id,
+    },
+
+    props: {
+      tool,
+    },
+  }));
+}
+
+
+interface Props {
+  tool: CollectionEntry<"tools">;
+}
+
+
+const { tool } = Astro.props;
+
+const { Content } =
+  await render(tool);
+
+
+const relatedResearch =
+  (
+    await getEntries(
+      tool.data.relatedResearch
+    )
+  ).filter(
+    (entry) => !entry.data.draft
+  );
+
+
+const formattedDate =
+  tool.data.released.toLocaleDateString(
+    "en-GB",
+    {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    }
+  );
+---
+
+<BaseLayout
+  title={`${tool.data.name} | 0xCC Tools`}
+  description={tool.data.description}
+>
+
+  <div class="tool-detail">
+
+
+    <!-- ===============================
+         BRAND
+    ================================ -->
+
+    <BrandMark
+      code="CC"
+      eyebrow="0xkindr3d / Tools"
+      title="Research Tooling"
+      description="Malware analysis and reverse engineering utilities."
+    />
+
+
+    <!-- ===============================
+         TOOL HEADER
+    ================================ -->
+
+    <header class="tool-detail-header">
+
+      <div class="tool-category">
+        {tool.data.category}
+      </div>
+
+
+      <h1 class="tool-detail-title">
+        {tool.data.name}
+      </h1>
+
+
+      <p class="tool-detail-description">
+        {tool.data.description}
+      </p>
+
+
+      <div class="report-meta">
+
+        <div>
+          <span class="meta-label">
+            Released
+          </span>
+
+          <span>
+            {formattedDate}
+          </span>
+        </div>
+
+
+        <div>
+          <span class="meta-label">
+            Language
+          </span>
+
+          <span>
+            {tool.data.language}
+          </span>
+        </div>
+
+
+        {
+          tool.data.version && (
+            <div>
+
+              <span class="meta-label">
+                Version
+              </span>
+
+              <span>
+                {tool.data.version}
+              </span>
+
+            </div>
+          )
+        }
+
+
+        <div>
+          <span class="meta-label">
+            Status
+          </span>
+
+          <span>
+            {tool.data.status}
+          </span>
+        </div>
+
+      </div>
+
+
+      <div class="tool-detail-actions">
+
+        <a
+          class="button button-primary"
+          href={tool.data.github}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub ↗
+        </a>
+
+      </div>
+
+    </header>
+
+
+    <!-- ===============================
+         RELATED RESEARCH
+    ================================ -->
+
+    {
+      relatedResearch.length > 0 && (
+
+        <section class="section">
+
+          <div class="section-heading">
+
+            <span class="section-prompt">
+              $
+            </span>
+
+            <h2>
+              cat ./related-research
+            </h2>
+
+          </div>
+
+
+          <div class="tool-related-research">
+
+            {
+              relatedResearch.map((research) => (
+
+                <a
+                  href={`/research/${research.id}`}
+                  class="related-research-card"
+                >
+
+                  <span class="related-research-number">
+                    RESEARCH #{research.data.number}
+                  </span>
+
+                  <span class="related-research-title">
+                    {research.data.title}
+                  </span>
+
+                  <span class="related-research-open">
+                    →
+                  </span>
+
+                </a>
+
+              ))
+            }
+
+          </div>
+
+        </section>
+
+      )
+    }
+
+
+    <!-- ===============================
+         TOOL DOCUMENTATION
+    ================================ -->
+
+    <section class="section">
+
+      <div class="section-heading">
+
+        <span class="section-prompt">
+          $
+        </span>
+
+        <h2>
+          man {tool.data.name.toLowerCase().replaceAll(" ", "-")}
+        </h2>
+
+      </div>
+
+
+      <article class="research-content">
+        <Content />
+      </article>
+
+    </section>
+
+
+  </div>
+
+</BaseLayout>
