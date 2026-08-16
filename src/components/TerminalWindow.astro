@@ -1,0 +1,943 @@
+---
+interface Props {
+  activeTab?: string;
+}
+
+const {
+  activeTab = "home"
+} = Astro.props;
+---
+
+<section class="terminal" id="hero-terminal">
+
+  <!-- =====================================================
+       TITLE BAR
+  ====================================================== -->
+
+  <div class="terminal-titlebar">
+
+    <div class="terminal-app">
+      <span class="terminal-app-icon">&gt;_</span>
+
+      <span class="terminal-app-title">
+        0xkindr3d :: research-node
+      </span>
+    </div>
+
+
+    <div class="window-controls">
+
+      <button
+        class="window-control minimize"
+        id="terminal-minimize"
+        type="button"
+        aria-label="Minimize terminal"
+      >
+        ─
+      </button>
+
+      <button
+        class="window-control maximize"
+        id="terminal-maximize"
+        type="button"
+        aria-label="Maximize terminal"
+      >
+        □
+      </button>
+
+      <button
+        class="window-control close"
+        id="terminal-close"
+        type="button"
+        aria-label="Close terminal"
+      >
+        ×
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       TABS
+  ====================================================== -->
+
+  <div class="terminal-tabs">
+
+    <button
+      class="terminal-tab active"
+      type="button"
+      data-terminal-tab="home"
+    >
+      <span class="tab-index">01</span>
+      <span class="tab-name">{activeTab}</span>
+    </button>
+
+
+    <div id="shell-tab-container"></div>
+
+
+    <button
+      class="terminal-new-tab"
+      id="terminal-new-tab"
+      type="button"
+      aria-label="Open shell tab"
+    >
+      +
+    </button>
+
+
+    <div class="terminal-tab-spacer"></div>
+
+
+    <button
+      class="terminal-menu"
+      id="terminal-menu-button"
+      type="button"
+      aria-label="Terminal menu"
+    >
+      ⋮
+    </button>
+
+  </div>
+
+
+  <!-- =====================================================
+       MENU
+  ====================================================== -->
+
+  <div class="terminal-dropdown" id="terminal-dropdown">
+
+    <a href="/research">
+      Open research
+    </a>
+
+    <a href="/tools">
+      Open tools
+    </a>
+
+    <a
+      href="https://github.com/0xkindr3d"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Open GitHub ↗
+    </a>
+
+    <a
+      href="https://github.com/0xkindr3d/0xkindr3d-site"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      View source ↗
+    </a>
+
+    <button
+      id="copy-fingerprint"
+      type="button"
+    >
+      Copy site fingerprint
+    </button>
+
+  </div>
+
+
+  <!-- =====================================================
+       HOME PANEL
+  ====================================================== -->
+
+  <div
+    class="terminal-panel active"
+    id="terminal-home-panel"
+  >
+
+    <div class="terminal-body">
+
+      <div class="command-line">
+        <span class="prompt">
+          0xkindr3d@research:~$
+        </span>
+
+        <span class="command">
+          whoami
+        </span>
+
+        <span class="terminal-cursor"></span>
+      </div>
+
+
+      <h1 class="hero-title">
+        <span class="hero-prefix">0x</span>kindr<span class="hero-accent">3</span>d
+      </h1>
+
+
+      <p class="hero-description">
+        Malware Analysis
+        <span class="separator">·</span>
+        Reverse Engineering
+        <span class="separator">·</span>
+        Threat Research
+      </p>
+
+
+      <p class="hero-subdescription">
+        Documenting malware behaviour, internals, detection opportunities
+        and tooling developed during research.
+      </p>
+
+
+      <div class="hero-actions">
+
+        <a
+          class="button button-primary"
+          href="/research"
+        >
+          ./research
+        </a>
+
+        <a
+          class="button"
+          href="/tools"
+        >
+          ./tools
+        </a>
+
+        <a
+          class="button"
+          href="https://github.com/0xkindr3d"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          github ↗
+        </a>
+
+      </div>
+
+
+      <div class="system-status">
+
+        <span class="status-item">
+          STATUS:
+          <span class="status-online">
+            ONLINE
+          </span>
+        </span>
+
+        <span class="status-item">
+          NODE:
+          <span>research</span>
+        </span>
+
+        <span class="status-item">
+          ARCH:
+          <span>x64</span>
+        </span>
+
+        <span class="status-item">
+          DOMAIN:
+          <span>0xkindr3d.com</span>
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       SHELL PANEL
+  ====================================================== -->
+
+  <div
+    class="terminal-panel shell-panel"
+    id="terminal-shell-panel"
+  >
+
+    <div class="shell-output" id="shell-output">
+
+      <div class="shell-message">
+        0xkindr3d interactive shell v0.1
+      </div>
+
+      <div class="shell-message muted">
+        Type <span class="shell-highlight">help </span>
+        to list available commands.
+      </div>
+
+    </div>
+
+
+    <form
+      class="shell-input-line"
+      id="shell-form"
+    >
+
+      <span class="prompt">
+        0xkindr3d@research:~$
+      </span>
+
+      <input
+        id="shell-input"
+        autocomplete="off"
+        spellcheck="false"
+        aria-label="Terminal command"
+      />
+
+    </form>
+
+  </div>
+
+
+  <!-- =====================================================
+       MINIMIZED / CLOSED STATE
+  ====================================================== -->
+
+  <div
+    class="terminal-recovery"
+    id="terminal-recovery"
+  >
+    <span id="terminal-recovery-message">
+      session minimized
+    </span>
+
+    <button
+      id="terminal-restore"
+      type="button"
+    >
+      [ restore session ]
+    </button>
+  </div>
+
+</section>
+
+
+<script>
+
+    console.log("[0xkindr3d] TerminalWindow JS loaded");
+  const terminal =
+    document.querySelector<HTMLElement>("#hero-terminal");
+
+  const homePanel =
+    document.querySelector<HTMLElement>("#terminal-home-panel");
+
+  const shellPanel =
+    document.querySelector<HTMLElement>("#terminal-shell-panel");
+
+  const minimizeButton =
+    document.querySelector<HTMLButtonElement>("#terminal-minimize");
+
+  const maximizeButton =
+    document.querySelector<HTMLButtonElement>("#terminal-maximize");
+
+  const closeButton =
+    document.querySelector<HTMLButtonElement>("#terminal-close");
+
+  const newTabButton =
+    document.querySelector<HTMLButtonElement>("#terminal-new-tab");
+
+  const shellTabContainer =
+    document.querySelector<HTMLElement>("#shell-tab-container");
+
+  const recoveryMessage =
+    document.querySelector<HTMLElement>("#terminal-recovery-message");
+
+  const restoreButton =
+    document.querySelector<HTMLButtonElement>("#terminal-restore");
+
+  const menuButton =
+    document.querySelector<HTMLButtonElement>("#terminal-menu-button");
+
+  const dropdown =
+    document.querySelector<HTMLElement>("#terminal-dropdown");
+
+  const copyFingerprintButton =
+    document.querySelector<HTMLButtonElement>("#copy-fingerprint");
+
+  const shellForm =
+    document.querySelector<HTMLFormElement>("#shell-form");
+
+  const shellInput =
+    document.querySelector<HTMLInputElement>("#shell-input");
+
+  const shellOutput =
+    document.querySelector<HTMLElement>("#shell-output");
+
+
+  /* =====================================================
+     HELPERS
+  ====================================================== */
+
+  function escapeHtml(value: string): string {
+    return value
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;");
+  }
+
+
+  function addOutput(
+    content: string,
+    className: string = ""
+  ): void {
+
+    if (!shellOutput) {
+      return;
+    }
+
+    const line =
+      document.createElement("div");
+
+    line.className =
+      `shell-message ${className}`.trim();
+
+    line.innerHTML = content;
+
+    shellOutput.appendChild(line);
+
+    shellOutput.scrollTop =
+      shellOutput.scrollHeight;
+  }
+
+
+  function setActiveTab(
+    name: "home" | "shell"
+  ): void {
+
+    document
+      .querySelectorAll<HTMLElement>(".terminal-tab")
+      .forEach((tab) => {
+        tab.classList.remove("active");
+      });
+
+    document
+      .querySelector<HTMLElement>(
+        `[data-terminal-tab="${name}"]`
+      )
+      ?.classList.add("active");
+  }
+
+
+  function showHome(): void {
+    homePanel?.classList.add("active");
+    shellPanel?.classList.remove("active");
+
+    setActiveTab("home");
+  }
+
+
+  function showShell(): void {
+    homePanel?.classList.remove("active");
+    shellPanel?.classList.add("active");
+
+    setActiveTab("shell");
+
+    window.setTimeout(() => {
+      shellInput?.focus();
+    }, 30);
+  }
+
+  function resetShell(): void {
+  if (!shellOutput) {
+    return;
+  }
+
+  shellOutput.innerHTML = `
+    <div class="shell-message">
+      0xkindr3d interactive shell v0.1
+    </div>
+
+    <div class="shell-message muted">
+      Type <span class="shell-highlight">help</span>
+      to list available commands.
+    </div>
+  `;
+
+  if (shellInput) {
+    shellInput.value = "";
+  }
+}
+
+
+function updatePlusState(): void {
+  if (!newTabButton) {
+    return;
+  }
+
+  const shellExists = !!document.querySelector(
+    '[data-terminal-tab="shell"]'
+  );
+
+  newTabButton.disabled = shellExists;
+  newTabButton.classList.toggle("is-disabled", shellExists);
+}
+
+
+function removeShellTab(): void {
+  const existingShellTab =
+    document.querySelector<HTMLButtonElement>(
+      '[data-terminal-tab="shell"]'
+    );
+
+  existingShellTab?.remove();
+
+  resetShell();
+  showHome();
+  updatePlusState();
+}
+
+
+function createShellTab(): void {
+  let shellTab =
+    document.querySelector<HTMLButtonElement>(
+      '[data-terminal-tab="shell"]'
+    );
+
+  if (!shellTab) {
+    shellTab = document.createElement("button");
+
+    shellTab.type = "button";
+    shellTab.className = "terminal-tab terminal-tab-closable";
+    shellTab.dataset.terminalTab = "shell";
+
+    shellTab.innerHTML = `
+      <span class="tab-index">02</span>
+      <span class="tab-name">shell</span>
+      <span class="tab-close" data-close-shell aria-label="Close shell tab">×</span>
+    `;
+
+    shellTabContainer?.appendChild(shellTab);
+
+    shellTab.addEventListener("click", (event: MouseEvent) => {
+      const target = event.target as HTMLElement | null;
+
+      if (target?.closest("[data-close-shell]")) {
+        event.stopPropagation();
+        removeShellTab();
+        return;
+      }
+
+      showShell();
+    });
+  }
+
+  updatePlusState();
+  showShell();
+}
+
+  /* =====================================================
+     WINDOW CONTROLS
+  ====================================================== */
+
+  minimizeButton?.addEventListener(
+    "click",
+    () => {
+
+      terminal?.classList.remove(
+        "terminal-maximized",
+        "terminal-closed"
+      );
+
+      document.body.classList.remove(
+        "terminal-maximized-body"
+      );
+
+      terminal?.classList.add(
+        "terminal-minimized"
+      );
+
+      if (recoveryMessage) {
+        recoveryMessage.textContent =
+          "session minimized";
+      }
+
+    }
+  );
+
+
+  maximizeButton?.addEventListener(
+    "click",
+    () => {
+
+      terminal?.classList.remove(
+        "terminal-minimized",
+        "terminal-closed"
+      );
+
+      terminal?.classList.toggle(
+        "terminal-maximized"
+      );
+
+      document.body.classList.toggle(
+        "terminal-maximized-body"
+      );
+
+    }
+  );
+
+
+  closeButton?.addEventListener(
+    "click",
+    () => {
+
+      terminal?.classList.remove(
+        "terminal-maximized",
+        "terminal-minimized"
+      );
+
+      document.body.classList.remove(
+        "terminal-maximized-body"
+      );
+
+      terminal?.classList.add(
+        "terminal-closed"
+      );
+
+      if (recoveryMessage) {
+        recoveryMessage.textContent =
+          "research-node exited with code 0.";
+      }
+
+    }
+  );
+
+
+  restoreButton?.addEventListener(
+    "click",
+    () => {
+
+      terminal?.classList.remove(
+        "terminal-minimized",
+        "terminal-closed"
+      );
+
+    }
+  );
+
+
+  /* =====================================================
+     TABS
+  ====================================================== */
+
+  document
+    .querySelector<HTMLButtonElement>(
+      '[data-terminal-tab="home"]'
+    )
+    ?.addEventListener(
+      "click",
+      showHome
+    );
+
+
+  newTabButton?.addEventListener(
+  "click",
+  () => {
+    createShellTab();
+  }
+);
+
+
+  /* =====================================================
+     MENU
+  ====================================================== */
+
+  menuButton?.addEventListener(
+    "click",
+    (event: MouseEvent) => {
+
+      event.stopPropagation();
+
+      dropdown?.classList.toggle(
+        "active"
+      );
+
+    }
+  );
+
+
+  document.addEventListener(
+    "click",
+    (event: MouseEvent) => {
+
+      const target =
+        event.target as Node | null;
+
+      if (
+        target &&
+        !dropdown?.contains(target) &&
+        target !== menuButton
+      ) {
+        dropdown?.classList.remove(
+          "active"
+        );
+      }
+
+    }
+  );
+
+
+  copyFingerprintButton?.addEventListener(
+    "click",
+    async () => {
+
+      const fingerprint =
+        "0xkindr3d // 4B:49:4E:44:52:33:44 // 4D:5A";
+
+      try {
+
+        await navigator.clipboard.writeText(
+          fingerprint
+        );
+
+        copyFingerprintButton.textContent =
+          "Fingerprint copied";
+
+        window.setTimeout(() => {
+
+          copyFingerprintButton.textContent =
+            "Copy site fingerprint";
+
+        }, 1400);
+
+      } catch {
+
+        copyFingerprintButton.textContent =
+          "Copy failed";
+
+      }
+
+    }
+  );
+
+
+  /* =====================================================
+     SHELL COMMANDS
+  ====================================================== */
+
+  type TerminalCommand =
+    () => void;
+
+
+  const commands:
+    Record<string, TerminalCommand> = {
+
+    help(): void {
+      addOutput(`
+<span class="shell-highlight">Available commands</span>
+
+help          show available commands
+whoami        display researcher identity
+ls            list site resources
+research      open research archive
+tools         open tools
+about         open about page
+github        open GitHub profile
+uname -a      display system information
+file          inspect current artifact
+strings       extract interesting strings
+xxd           display identity as hexadecimal
+mz            inspect MZ signature
+clear         clear terminal
+exit          close shell tab
+sudo          absolutely not
+      `);
+    },
+
+
+    whoami(): void {
+      addOutput(`
+<span class="shell-highlight">0xkindr3d</span>
+
+Security Research
+Malware Analysis
+Reverse Engineering
+Threat Research
+      `);
+    },
+
+
+    ls(): void {
+      addOutput(`
+drwxr-xr-x  research/
+drwxr-xr-x  tools/
+-rw-r--r--  about.txt
+lrwxrwxrwx  github -> github.com/0xkindr3d
+      `);
+    },
+
+
+    research(): void {
+      window.location.href =
+        "/research";
+    },
+
+
+    tools(): void {
+      window.location.href =
+        "/tools";
+    },
+
+
+    about(): void {
+      window.location.href =
+        "/about";
+    },
+
+
+    github(): void {
+      window.open(
+        "https://github.com/0xkindr3d",
+        "_blank",
+        "noopener,noreferrer"
+      );
+    },
+
+
+    "uname -a"(): void {
+      addOutput(`
+4D5A research-node 0x4B x86_64 GNU/Research
+      `);
+    },
+
+
+    file(): void {
+      addOutput(`
+./0xkindr3d:
+security researcher,
+malware analyst,
+reverse engineer,
+x86-64,
+not stripped
+      `);
+    },
+
+
+    strings(): void {
+      addOutput(`
+Malware Analysis
+Reverse Engineering
+Threat Hunting
+Detection Engineering
+YARA
+Sigma
+Suricata
+coffee
+      `);
+    },
+
+
+    xxd(): void {
+      addOutput(`
+00000000: 4b49 4e44 5233 44    KINDR3D
+      `);
+    },
+
+
+    mz(): void {
+      addOutput(`
+4D 5A
+
+DOS signature detected.
+PE research archive initialized.
+
+<span class="shell-highlight">&gt;_0x4D5A Research</span>
+      `);
+    },
+
+
+    clear(): void {
+      if (shellOutput) {
+        shellOutput.innerHTML = "";
+      }
+    },
+
+    exit(): void {
+      removeShellTab();
+    },
+
+    quit(): void {
+      removeShellTab();
+    },
+
+    sudo(): void {
+      addOutput(`
+0xkindr3d is not in the sudoers file.
+This incident will be reported.
+      `);
+    }
+
+  };
+
+
+  /* =====================================================
+     COMMAND PROCESSING
+  ====================================================== */
+
+  shellForm?.addEventListener(
+    "submit",
+    (event: SubmitEvent) => {
+
+      event.preventDefault();
+
+      if (!shellInput) {
+        return;
+      }
+
+      const raw =
+        shellInput.value.trim();
+
+      if (!raw) {
+        return;
+      }
+
+
+      addOutput(
+        `<span class="prompt">0xkindr3d@research:~$</span> ${escapeHtml(raw)}`
+      );
+
+
+      const normalized =
+        raw
+          .toLowerCase()
+          .replace(/\s+/g, " ");
+
+
+      if (
+        normalized === "rm -rf /" ||
+        normalized === "rm -rf /*"
+      ) {
+
+        addOutput(
+          "operation blocked by analyst policy"
+        );
+
+        shellInput.value = "";
+
+        return;
+      }
+
+
+      const command =
+        commands[normalized];
+
+
+      if (command) {
+
+        command();
+
+      } else {
+
+        addOutput(
+          `command not found: ${escapeHtml(raw)}`,
+          "shell-error"
+        );
+
+      }
+
+
+      shellInput.value = "";
+    }
+  );
+  updatePlusState();
+</script>

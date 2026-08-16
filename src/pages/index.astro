@@ -1,149 +1,69 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import TerminalWindow from "../components/TerminalWindow.astro";
 ---
 
-<BaseLayout>
+<BaseLayout
+  title="0xkindr3d"
+  description="Malware Analysis · Reverse Engineering · Threat Research"
+>
 
-  <section class="terminal">
+  <!-- ======================================================
+       INTERACTIVE TERMINAL / HERO
+  ======================================================= -->
 
-    <div class="terminal-header">
-
-      <div class="window-buttons">
-        <span class="window-button"></span>
-        <span class="window-button"></span>
-        <span class="window-button"></span>
-      </div>
-
-      <div class="terminal-title">
-        0xkindr3d@research — cmder
-      </div>
-
-      <div></div>
-
-    </div>
+  <TerminalWindow activeTab="home" />
 
 
-    <div class="terminal-body">
-
-      <div class="command-line">
-        <span class="prompt">
-          0xkindr3d@research:~$
-        </span>
-
-        <span class="command">
-          whoami
-        </span>
-      </div>
-
-
-      <h1 class="hero-title">
-        <span class="prefix">0x</span>kindr<span class="accent">3</span>d
-      </h1>
-
-
-      <p class="hero-description">
-        Malware Analysis · Reverse Engineering · Threat Research
-        <br />
-        Documenting malware behaviour, internals, detection opportunities
-        and the tooling developed during research.
-      </p>
-
-
-      <div class="hero-actions">
-
-        <a
-          class="button button-primary"
-          href="/research"
-        >
-          ./research
-        </a>
-
-        <a
-          class="button"
-          href="/tools"
-        >
-          ./tools
-        </a>
-
-        <a
-          class="button"
-          href="https://github.com/0xkindr3d"
-          target="_blank"
-        >
-          github ↗
-        </a>
-
-      </div>
-
-
-      <div class="system-status">
-
-        <span>
-          STATUS:
-          <span class="status-online">
-            ONLINE
-          </span>
-        </span>
-
-        <span>
-          NODE: research
-        </span>
-
-        <span>
-          ARCH: x64
-        </span>
-
-        <span>
-          DOMAIN: 0xkindr3d.com
-        </span>
-
-      </div>
-
-    </div>
-
-  </section>
-
-
+  <!-- ======================================================
+       RESEARCH
+  ======================================================= -->
 
   <section class="section">
 
     <div class="section-heading">
-      <span class="prompt">$</span>
+      <span class="section-prompt">$</span>
       <h2>ls ~/research --latest</h2>
     </div>
 
 
-    <div class="empty-research">
+    <div class="research-empty">
 
-      <span class="prompt">
-        [INFO]
-      </span>
+      <div class="research-empty-header">
+        <span class="info-tag">INFO</span>
+        <span>0x4D5A research-index</span>
+      </div>
 
-      No public research entries yet.
+      <p>
+        No public research entries yet.
+      </p>
 
-      <br />
-
-      Research archive initialization in progress...
+      <p class="research-empty-sub">
+        Research archive initialization in progress...
+      </p>
 
     </div>
 
   </section>
 
 
+  <!-- ======================================================
+       CURRENT FOCUS
+  ======================================================= -->
 
   <section class="section">
 
     <div class="section-heading">
-      <span class="prompt">$</span>
-      <h2>cat focus.txt</h2>
+      <span class="section-prompt">$</span>
+      <h2>cat ~/focus.txt</h2>
     </div>
 
 
-    <div class="grid">
+    <div class="focus-grid">
 
-      <article class="card">
+      <article class="focus-card">
 
-        <div class="card-code">
+        <div class="card-number">
           0x01
         </div>
 
@@ -153,15 +73,15 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
         <p>
           Detailed static and dynamic analysis of malware samples,
-          execution chains and behavioural characteristics.
+          execution chains, capabilities and behavioural characteristics.
         </p>
 
       </article>
 
 
-      <article class="card">
+      <article class="focus-card">
 
-        <div class="card-code">
+        <div class="card-number">
           0x02
         </div>
 
@@ -170,16 +90,16 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         </h3>
 
         <p>
-          Disassembly, debugging, unpacking, deobfuscation and analysis
-          of interesting malware internals.
+          Disassembly, debugging, unpacking, deobfuscation and
+          investigation of interesting malware internals.
         </p>
 
       </article>
 
 
-      <article class="card">
+      <article class="focus-card">
 
-        <div class="card-code">
+        <div class="card-number">
           0x03
         </div>
 
@@ -188,16 +108,16 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         </h3>
 
         <p>
-          Translating observed malware behaviours and attacker TTPs
-          into actionable hunting logic.
+          Translating malware behaviour and attacker TTPs into
+          actionable hunting logic across endpoint and network telemetry.
         </p>
 
       </article>
 
 
-      <article class="card">
+      <article class="focus-card">
 
-        <div class="card-code">
+        <div class="card-number">
           0x04
         </div>
 
@@ -206,8 +126,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         </h3>
 
         <p>
-          YARA, Sigma, Suricata and detection content derived from
-          technical research.
+          YARA, Sigma, Suricata and other detection content derived
+          directly from technical malware research.
         </p>
 
       </article>

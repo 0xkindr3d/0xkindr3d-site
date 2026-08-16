@@ -1,0 +1,96 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import BrandMark from "../components/BrandMark.astro";
+---
+
+<BaseLayout
+  title="About | 0xkindr3d"
+  description="About 0xkindr3d."
+>
+
+  <section class="page-hero">
+
+    <div class="command-line">
+      <span class="prompt">0xkindr3d@research:~$</span>
+      <span class="command">whoami</span>
+      <span class="terminal-cursor"></span>
+    </div>
+
+    <BrandMark
+      code="4B"
+      eyebrow="Identity"
+      title="0xkindr3d"
+      description="Security researcher focused on Malware Analysis, Reverse Engineering and Threat Research."
+    />
+
+    <p class="page-lead">
+      Security researcher focused on Malware Analysis, Reverse Engineering and Threat Research.
+    </p>
+
+  </section>
+
+
+  <section class="section">
+
+    <div class="section-heading">
+      <span class="section-prompt">$</span>
+      <h2>cat ~/about.txt</h2>
+    </div>
+
+    <div class="about-panel">
+
+      <p>
+        <strong>0xkindr3d</strong> is the handle I use for my public
+        security research and technical work.
+      </p>
+
+      <p>
+        This website serves as my long-term technical portfolio,
+        documenting malware analysis, reverse engineering, threat research,
+        detection opportunities and tooling developed during analysis.
+      </p>
+
+      <p>
+        The malware research archive is published under the
+        <strong>0x4D5A</strong> project identity.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <section class="section">
+
+    <div class="section-heading">
+      <span class="section-prompt">$</span>
+      <h2>cat ~/interests.txt</h2>
+    </div>
+
+    <div class="focus-grid">
+
+      <article class="focus-card">
+        <div class="card-number">0x01</div>
+        <h3>Malware Analysis</h3>
+      </article>
+
+      <article class="focus-card">
+        <div class="card-number">0x02</div>
+        <h3>Reverse Engineering</h3>
+      </article>
+
+      <article class="focus-card">
+        <div class="card-number">0x03</div>
+        <h3>Threat Hunting</h3>
+      </article>
+
+      <article class="focus-card">
+        <div class="card-number">0x04</div>
+        <h3>Detection Engineering</h3>
+      </article>
+
+    </div>
+
+  </section>
+
+</BaseLayout>

@@ -1,0 +1,64 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import BrandMark from "../../components/BrandMark.astro";
+---
+
+<BaseLayout
+  title="0x4D5A Research | 0xkindr3d"
+  description="Malware analysis, reverse engineering and threat research by 0xkindr3d."
+>
+
+  <div class="command-line">
+    <span class="prompt">
+      0xkindr3d@research:~$
+    </span>
+
+    <span class="command">
+      ./4D5A --archive
+    </span>
+
+    <span class="terminal-cursor"></span>
+  </div>
+
+
+  <BrandMark
+    code="4D5A"
+    eyebrow="0xkindr3d / Research"
+    title="Malware Research Archive"
+    description="Long-form malware analysis, reverse engineering, threat research and detection content."
+  />
+
+
+  <section class="section">
+
+    <div class="section-heading">
+      <span class="section-prompt">$</span>
+      <h2>find ~/research -type f</h2>
+    </div>
+
+
+    <div class="research-empty">
+
+      <div class="research-empty-header">
+        <span class="info-tag">
+          INFO
+        </span>
+
+        <span>
+          0x4D5A research-index
+        </span>
+      </div>
+
+      <p>
+        No public research entries yet.
+      </p>
+
+      <p class="research-empty-sub">
+        Research #001 will appear here.
+      </p>
+
+    </div>
+
+  </section>
+
+</BaseLayout>

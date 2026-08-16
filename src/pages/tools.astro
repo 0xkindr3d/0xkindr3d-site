@@ -1,0 +1,65 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import BrandMark from "../components/BrandMark.astro";
+---
+
+<BaseLayout
+  title="0xCC Tools | 0xkindr3d"
+  description="Reverse engineering and malware analysis tooling by 0xkindr3d."
+>
+
+  <div class="command-line">
+    <span class="prompt">
+      0xkindr3d@research:~$
+    </span>
+
+    <span class="command">
+      int3
+    </span>
+
+    <span class="terminal-cursor"></span>
+  </div>
+
+
+  <BrandMark
+    code="CC"
+    eyebrow="0xkindr3d / Tools"
+    title="Research Tooling"
+    description="Extractors, decoders, reverse engineering utilities and analysis helpers developed during research."
+  />
+
+
+  <section class="section">
+
+    <div class="section-heading">
+      <span class="section-prompt">$</span>
+      <h2>find ~/tools -type f</h2>
+    </div>
+
+
+    <div class="research-empty">
+
+      <div class="research-empty-header">
+        <span class="info-tag">
+          INT3
+        </span>
+
+        <span>
+          0xCC tool-index
+        </span>
+      </div>
+
+      <p>
+        No public tools yet.
+      </p>
+
+      <p class="research-empty-sub">
+        Config extractors, decoders, IDAPython scripts,
+        Ghidra tooling and analysis helpers will appear here.
+      </p>
+
+    </div>
+
+  </section>
+
+</BaseLayout>
