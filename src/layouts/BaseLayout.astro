@@ -4,39 +4,215 @@ import "../styles/global.css";
 interface Props {
   title?: string;
   description?: string;
+  image?: string;
+  type?: "website" | "article";
 }
 
 const {
   title = "0xkindr3d",
-  description = "Malware Analysis · Reverse Engineering · Threat Research"
+  description = "Malware Analysis · Reverse Engineering · Threat Research",
+  image = "/branding/og-default.png",
+  type = "website",
 } = Astro.props;
+
+
+/* =========================================================
+   URLs
+========================================================= */
+
+const site =
+  Astro.site ??
+  new URL("https://0xkindr3d.com");
+
+
+const canonicalURL =
+  new URL(
+    Astro.url.pathname,
+    site
+  );
+
+
+const socialImageURL =
+  new URL(
+    image,
+    site
+  );
 ---
 
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
 
-    <meta name="description" content={description} />
+<html lang="en">
+
+  <head>
+
+    <!-- =====================================================
+         BASIC METADATA
+    ====================================================== -->
+
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+
 
     <title>{title}</title>
+
+
+    <meta
+      name="description"
+      content={description}
+    />
+
+
+    <meta
+      name="theme-color"
+      content="#03070c"
+    />
+
+
+    <!-- =====================================================
+         CANONICAL
+    ====================================================== -->
+
+    <link
+      rel="canonical"
+      href={canonicalURL.toString()}
+    />
+
+
+    <!-- =====================================================
+         FAVICON
+    ====================================================== -->
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/favicon.svg"
+    />
+
+
+    <!-- =====================================================
+         OPEN GRAPH
+    ====================================================== -->
+
+    <meta
+      property="og:type"
+      content={type}
+    />
+
+    <meta
+      property="og:site_name"
+      content="0xkindr3d"
+    />
+
+    <meta
+      property="og:title"
+      content={title}
+    />
+
+    <meta
+      property="og:description"
+      content={description}
+    />
+
+    <meta
+      property="og:url"
+      content={canonicalURL.toString()}
+    />
+
+    <meta
+      property="og:image"
+      content={socialImageURL.toString()}
+    />
+
+    <meta
+      property="og:image:alt"
+      content={`${title} — 0xkindr3d`}
+    />
+
+
+    <!-- =====================================================
+         SOCIAL / TWITTER CARDS
+    ====================================================== -->
+
+    <meta
+      name="twitter:card"
+      content="summary_large_image"
+    />
+
+    <meta
+      name="twitter:title"
+      content={title}
+    />
+
+    <meta
+      name="twitter:description"
+      content={description}
+    />
+
+    <meta
+      name="twitter:image"
+      content={socialImageURL.toString()}
+    />
+
   </head>
+
 
   <body>
 
+    <!-- =====================================================
+         GLOBAL VISUAL EFFECTS
+    ====================================================== -->
+
     <div class="scanlines"></div>
+
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
 
     <header class="site-header">
 
-      <a class="brand" href="/">
-        <span class="brand-prompt">&gt;_</span><span class="brand-main">0x</span><span class="brand-accent">4B</span>
+      <a
+        class="brand"
+        href="/"
+        aria-label="0xkindr3d Home"
+      >
+
+        <span class="brand-prompt">
+          &gt;_
+        </span>
+
+        <span class="brand-main">
+          0x
+        </span>
+
+        <span class="brand-accent">
+          4B
+        </span>
+
       </a>
 
-      <nav class="nav">
-        <a href="/research">~/research</a>
-        <a href="/tools">~/tools</a>
-        <a href="/about">~/about</a>
+
+      <nav
+        class="nav"
+        aria-label="Main navigation"
+      >
+
+        <a href="/research">
+          ~/research
+        </a>
+
+        <a href="/tools">
+          ~/tools
+        </a>
+
+        <a href="/about">
+          ~/about
+        </a>
+
         <a
           href="https://github.com/0xkindr3d"
           target="_blank"
@@ -44,24 +220,44 @@ const {
         >
           github↗
         </a>
+
       </nav>
 
     </header>
+
+
+    <!-- =====================================================
+         PAGE CONTENT
+    ====================================================== -->
 
     <main class="page-container">
       <slot />
     </main>
 
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
     <footer class="site-footer">
+
       <div>
-        <span class="prompt">0xkindr3d@research:~$</span>
+
+        <span class="prompt">
+          0xkindr3d@research:~$
+        </span>
+
         EOF
+
       </div>
+
 
       <div class="footer-hex">
         4B 49 4E 44 52 33 44
       </div>
+
     </footer>
 
   </body>
+
 </html>
